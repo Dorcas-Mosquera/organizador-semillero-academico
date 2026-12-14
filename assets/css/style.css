@@ -1,0 +1,179 @@
+:root {
+  --rojo-principal: #B20000;
+  --rojo-hover: #8B0000;
+  --gris-fondo: #F7F7F7;
+  --gris-linea: #CCCCCC;
+  --texto: #222222;
+  --blanco: #FFFFFF;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  margin: 0;
+  background-color: var(--gris-fondo);
+  color: var(--texto);
+}
+
+/* Sidebar */
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 220px;
+  height: 100%;
+  background: var(--blanco);
+  border-right: 1px solid var(--gris-linea);
+  padding: 1rem;
+}
+.sidebar h2 {
+  color: var(--rojo-principal);
+  margin-bottom: 1rem;
+}
+.sidebar .nav-item {
+  padding: 10px;
+  margin: 5px 0;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.3s;
+}
+.sidebar .nav-item:hover {
+  background-color: var(--rojo-principal);
+  color: var(--blanco);
+}
+.sidebar .nav-item.active {
+  background-color: var(--rojo-principal);
+  color: var(--blanco);
+}
+
+/* Contenido */
+.content {
+  margin-left: 240px;
+  padding: 2rem;
+}
+
+/* Tablas */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+th, td {
+  border: 1px solid var(--gris-linea);
+  padding: 10px;
+  text-align: left;
+}
+tr:nth-child(even) {
+  background-color: #fdf5f5;
+}
+tr:hover {
+  background-color: #fde0e0;
+}
+
+/* Botones */
+button {
+  background: var(--rojo-principal);
+  color: var(--blanco);
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+button:hover {
+  background: var(--rojo-hover);
+  transform: scale(1.05);
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  top: 0; left: 0; right:0; bottom:0;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.modal.hidden {
+  display: none;
+}
+.modal-content {
+  background: var(--blanco);
+  padding: 2rem;
+  border-radius: 12px;
+  width: 400px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+.modal-content h2 {
+  margin-top: 0;
+}
+.modal-content input, .modal-content textarea, .modal-content select {
+  width: 100%;
+  padding: 8px;
+  margin-top: 10px;
+  margin-bottom: 15px;
+  border: 1px solid var(--gris-linea);
+  border-radius: 4px;
+}
+/* -----------------------------------
+   TABLAS con bordes ROJOS institucionales
+------------------------------------- */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  border: 2px solid var(--rojo-principal); /* borde exterior */
+}
+
+th, td {
+  border: 1px solid var(--rojo-principal); /* bordes internos */
+  padding: 10px;
+  text-align: left;
+}
+
+/* zebra striping sutil */
+tr:nth-child(even) {
+  background-color: #fdf5f5;
+}
+tr:hover {
+  background-color: #fde0e0;
+}
+th, td {
+  border: 1px solid var(--rojo-principal);
+  padding: 10px;
+  text-align: left;
+  transition: background-color 0.3s ease;
+}
+.inicio-fondo-directo {
+  position: relative;
+  width: 100%;
+  min-height: calc(100vh - 40px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  overflow: hidden;
+}
+
+.logo-fondo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 60%;
+  transform: translate(-50%, -50%);
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+.inicio-texto-centrado {
+  position: relative;
+  max-width: 80%;
+  text-align: justify;
+  z-index: 1;
+}
+
+.inicio-texto-centrado h1 {
+  color: var(--rojo-principal);
+  text-align: center;
+  margin-bottom: 1rem;
+}

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Semillero Académico</title>
+  <link rel="stylesheet" href="./assets/css/style.css" />
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>Semillero</h2>
+    <div class="nav-item active" data-module="inicio">Inicio</div>
+    <div class="nav-item" data-module="proyectos">Proyectos</div>
+    <div class="nav-item" data-module="tareas">Tareas</div>
+    <div class="nav-item" data-module="eventos">Eventos</div>
+    <div class="nav-item" data-module="calendario">Calendario</div>
+    <div class="nav-item" data-module="miembros">Miembros</div>
+    <div class="nav-item" data-module="progreso">Progreso</div>
+    <div class="nav-item" data-module="configuracion">Configuración</div>
+  </div>
+
+  <!-- Contenido dinámico -->
+  <div class="content" id="content">
+    <!-- Aquí se cargan los módulos con JS -->
+  </div>
+
+  <!-- Modales globales para Proyectos -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <h2>Nuevo Proyecto</h2>
+      <form id="projectForm">
+        <input type="text" id="nombre" placeholder="Nombre del proyecto" required><br>
+        <textarea id="descripcion" placeholder="Descripción"></textarea><br>
+        <input type="date" id="fechaInicio" required><br>
+        <input type="date" id="fechaFin"><br>
+        <button type="submit">Guardar</button>
+        <button type="button" id="cerrarModal">Cancelar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal para Tareas -->
+  <div id="modal-tarea" class="modal hidden">
+    <div class="modal-content">
+      <h2 id="modalTareaTitulo">Nueva Tarea</h2>
+      <form id="taskForm">
+        <input type="text" id="tituloTarea" placeholder="Título de la tarea" required><br>
+        <select id="proyectoTarea" required></select><br>
+        <select id="responsableTarea" required></select><br>
+        <input type="date" id="fechaTarea" required><br>
+        <select id="estadoTarea">
+          <option value="pendiente">Pendiente</option>
+          <option value="en proceso">En proceso</option>
+          <option value="completada">Completada</option>
+        </select><br>
+        <select id="prioridadTarea">
+          <option value="baja">Baja</option>
+          <option value="media">Media</option>
+          <option value="alta">Alta</option>
+        </select><br>
+        <button type="submit">Guardar</button>
+        <button type="button" id="cerrarModalTarea">Cancelar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal para Eventos -->
+  <div id="modal-evento" class="modal hidden">
+    <div class="modal-content">
+      <h2 id="modalEventoTitulo">Nuevo Evento</h2>
+      <form id="eventoForm">
+        <input type="text" id="nombreEvento" placeholder="Nombre del evento" required><br>
+        <select id="tipoEvento" required>
+          <option value="">Selecciona tipo de evento</option>
+          <option value="Congreso">Congreso</option>
+          <option value="Capacitación">Capacitación</option>
+          <option value="Taller">Taller</option>
+          <option value="Seminario">Seminario</option>
+          <option value="Presentación de pósters">Presentación de pósters</option>
+          <option value="Entrega de informes">Entrega de informes</option>
+          <option value="Visita de campo">Visita de campo</option>
+          <option value="Visita técnica">Visita técnica</option>
+        </select><br>
+        <input type="date" id="fechaEvento" required><br>
+        <select id="estadoEvento" required>
+          <option value="confirmado">Confirmado</option>
+          <option value="por averiguar">Por averiguar</option>
+        </select><br>
+        <button type="submit">Guardar</button>
+        <button type="button" id="cerrarModalEvento">Cancelar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts principales -->
+  <script src="renderer.js"></script>
+</body>
+</html>
